@@ -1,0 +1,21 @@
+{
+  "name": "soller",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/pack-particles.mjs && vite build && node scripts/compress-dist.mjs",
+    "check": "node --check server.mjs && node --check backend/core.mjs && node --check backend/data.mjs && node --check backend/api.mjs && node --check src/main.js",
+    "start": "node server.mjs",
+    "test": "node --test tests/backend.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

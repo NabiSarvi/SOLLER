@@ -1,0 +1,28 @@
+[Unit]
+Description=SOLLER web and read-only Solana API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=soller
+Group=soller
+WorkingDirectory=/opt/soller/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/soller/runtime.env
+ExecStart=/opt/soller/runtime/current/bin/node server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=384M
+CPUQuota=70%
+LimitNOFILE=4096
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
